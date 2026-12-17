@@ -1,5 +1,8 @@
 # incident-runbooks
 
+[![CI](https://github.com/cutterofstones/incident-runbooks/actions/workflows/ci.yml/badge.svg)](https://github.com/cutterofstones/incident-runbooks/actions/workflows/ci.yml)
+
+
 Markdown **incident response templates** plus a worked backup-failure example.
 
 Not executable production automation — process docs you can rehearse.
