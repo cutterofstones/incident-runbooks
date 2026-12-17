@@ -71,4 +71,4 @@ Expect: `All required runbooks present.`
 
 ## Author
 
-Matthew Gray (`cutterofstones`) — built for learning and job applications.
+cutterofstones
