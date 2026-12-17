@@ -11,31 +11,47 @@ Not executable production automation — process docs you can rehearse.
 | Live incident: need a calm checklist (declare → triage → communicate → resolve) | `templates/incident-response.md` |
 | Backup/restore failed: decide restore vs wait vs escalate | `templates/backup-failure.md` |
 | Practice / interview: walk a filled example end-to-end | `examples/worked-example-disk-full.md` |
-| Sanity-check the repo still has required docs | `./scripts/check-runbooks.sh` |
+| Sanity-check the repo still has required docs | PowerShell `Test-Path` … **or** `./scripts/check-runbooks.sh` |
 
 Same habit as real ops: write the runbook before the pager goes off, then follow it under pressure.
 
 ## Requirements
 
 - Any Markdown viewer (GitHub, VS Code, Notepad)
-- For the check script: **bash** (Git Bash / WSL on Windows, or Mac/Linux terminal)
+- Optional: **bash** (Git Bash / WSL) only if you want the check script
 
 ## Test it
 
-### Mac / Linux / Git Bash / WSL
+### Windows PowerShell (no bash needed)
+
+Open **PowerShell** (not Git Bash), go to the repo folder, then confirm the required files exist:
+
+```powershell
+cd $HOME\incident-runbooks
+
+Test-Path .\templates\incident-response.md
+Test-Path .\templates\backup-failure.md
+Test-Path .\examples\worked-example-disk-full.md
+```
+
+Expect: `True` three times.
+
+Then do the manual walkthrough below (open the Markdown files).
+
+### Git Bash / Mac / Linux / WSL
+
+Open a terminal that stays open (Start → **Git Bash** on Windows — don’t double‑click the `.sh` file):
 
 ```bash
-cd incident-runbooks
+cd ~/incident-runbooks
+# or: cd /c/Users/Matt/incident-runbooks
+
 ./scripts/check-runbooks.sh
 ```
 
 Expect: `All required runbooks present.`
 
-### Windows (no bash)
-
-Open the three Markdown files below and skim them — that is the real test. Optionally install [Git for Windows](https://git-scm.com/download/win) and run the check script from **Git Bash**.
-
-### Manual walkthrough
+### Manual walkthrough (all platforms)
 
 1. Open `templates/incident-response.md`
 2. Fill it using `examples/worked-example-disk-full.md` as a guide
